@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: "Permutations and the number of admissible sequences under multiplicative relaxation of OEIS A377157"
+  description: >-
+    Fix a real multiplier r in the greedy rule for A377157 and permit any eligible
+    term at most r times the least eligible value. Every infinite output enumerates
+    the positive integers exactly once. There are zero, one and continuum many
+    outputs according as r is less than, equal to or greater than one.
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83"]
+sources:
+  - title: "A377157 — How many permutations survive a relaxation of the greedy rule?"
+    type: "formalization"
+    relationship: "adapts"
+    authors: ["Ranbaixin"]
+    location: "https://github.com/Ranbaixin/open-math-agents/tree/081613c9ec0a3f86cc533e927f5d3c323052528e/research/oeis-a377157"
+    license: "Apache-2.0"
+    note: "First public version of this development. The present Lean project ports its proofs and exposes four statements for independent comparison."
+  - title: "OEIS A377157"
+    type: "sequence entry"
+    relationship: "background"
+    contributors:
+      - name: "Scott R. Shannon"
+        role: "sequence author and proposer of the permutation conjecture"
+    location: "https://oeis.org/A377157"
+    note: "The entry specifies the least eligible value at each step. This development permits a fixed multiplicative tolerance."
+  - title: "The prime-term reduction for A377157 (desk note 575814)"
+    type: "web discussion"
+    relationship: "background"
+    authors: ["nijv"]
+    location: "https://lefttosolve.com/api/desk/board?problem=oeis-a377157&since=0"
+    note: "Motivates making prime occurrences the intermediate step in the exact greedy problem."
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/0eed42d50503b4c793720426cb2fed0a1d8ae265/statements/oeis-a377157.lean"
+    relationship: "adapts"
+    note: "Sudharsan Rajendiran's formal statement supplies the eligibility condition and original recursion."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/149547"
+    relationship: "builds-on"
+    note: "perturbedmuffin gives a formal prime-term reduction for the exact rule."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/198341"
+    relationship: "builds-on"
+    note: "bufoproover proves the exact-rule conjecture and uses powers of a modulus. We use that idea in the bounded-error proof."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/0eed42d50503b4c793720426cb2fed0a1d8ae265/reductions/oeis-a352968.R2.lean"
+    relationship: "builds-on"
+    note: "i-qedaudit's disjoint dilates for A352968 inform the harmonic packing argument."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/248615"
+    relationship: "other"
+    note: "Ranbaixin's H2 submission covers the prime-occurrence step of the exact recursion."
+status:
+  scope: "All four declarations quantify over infinite sequences with the prescribed seeds and one fixed real multiplier. Time-dependent tolerances are outside the claim."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Agent-assisted mathematical reasoning, Lean formalization and verification using Mathlib, Lake and Comparator."
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local Linux server and hosted verification runners"
+      prompting_notes: "The maintainer directed the search for a research result, its formalization, verification and submission."
+  spend_usd: "not tracked"
+  notes: "Codex helped derive the fixed-r generalization, implement its proof and prepare this port. Ranbaixin directed the project and authorized submission."
+fidelity:
+  divergences: "Indices start at zero for the admissible streams, so f 0, f 1, f 2 are 1, 2, 3. At r=1 the comparison forces the least choice at every step. The two nonprime predecessors in the eligibility branch are both composite at each applicable step."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The earlier published Lean proof passed local strict compilation and independent kernel replay. The maintainer reserves human acceptance until after submission. No external human peer review is claimed."
+alignment:
+  namespace: "Robust377157.Binary"
+  statements:
+    - source: "Permutation property for all admissible outputs"
+      lean: "Robust377157.Binary.all_permutations"
+      module: "Solution"
+      status: "proved"
+      note: "A bijection from the natural indices onto the set of positive integers."
+    - source: "No outputs below the threshold"
+      lean: "Robust377157.Binary.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of any admissible output implies r ≥ 1."
+    - source: "Exactly one output at the threshold"
+      lean: "Robust377157.Binary.exact_unique"
+      module: "Solution"
+      status: "proved"
+      note: "Unique existence at r=1. Its witness is the zero-based form of the original greedy sequence."
+    - source: "Continuum many outputs above the threshold"
+      lean: "Robust377157.Binary.cardinality"
+      module: "Solution"
+      status: "proved"
+      note: "For each r > 1, the subtype of admissible outputs is equivalent to all infinite Boolean sequences."
+acknowledgements: "Lean and Mathlib contributors, Scott R. Shannon, Sudharsan Rajendiran, nijv, perturbedmuffin, bufoproover and i-qedaudit."

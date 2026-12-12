@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Robust377157.Binary.all_permutations",
+    "Robust377157.Binary.lower_bound",
+    "Robust377157.Binary.exact_unique",
+    "Robust377157.Binary.cardinality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
